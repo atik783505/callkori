@@ -235,6 +235,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("ck_lang") as Lang | null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reading saved language
     if (saved === "en" || saved === "bn") setLangState(saved);
   }, []);
 
