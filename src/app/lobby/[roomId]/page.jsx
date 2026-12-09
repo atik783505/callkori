@@ -73,6 +73,7 @@ export default function LobbyPage() {
   const audioTrackRef = useRef(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- prefill from session
     if (session?.user?.name) setName(session.user.name);
   }, [session]);
 
@@ -217,7 +218,7 @@ export default function LobbyPage() {
 
             {/* Mic / Cam toggles */}
             <div className="grid grid-cols-2 gap-2">
-              <button onClick={toggleMic} disabled={micStatus === "error"}
+              <button aria-label="Toggle microphone" onClick={toggleMic} disabled={micStatus === "error"}
                 className="flex items-center justify-center gap-2 py-2.5 rounded-xl
                   font-sora font-semibold text-sm transition-all disabled:opacity-40"
                 style={micOn
@@ -226,7 +227,7 @@ export default function LobbyPage() {
                 {micOn ? <Mic size={15} /> : <MicOff size={15} />}
                 {micOn ? "মাইক চালু" : "মাইক বন্ধ"}
               </button>
-              <button onClick={toggleCam} disabled={camStatus === "error"}
+              <button aria-label="Toggle camera" onClick={toggleCam} disabled={camStatus === "error"}
                 className="flex items-center justify-center gap-2 py-2.5 rounded-xl
                   font-sora font-semibold text-sm transition-all disabled:opacity-40"
                 style={camOn
