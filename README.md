@@ -60,6 +60,10 @@ You need a MongoDB database (Atlas free tier works) and an Agora project (App ID
 - Call invites expire after about a minute (TTL index); invite links after 24 hours; chat messages after 24 hours.
 - API routes validate the session, check ownership/friendship, escape search input, never return other users' emails, and apply simple in-memory rate limits (per server instance — move to Redis/Upstash at scale).
 
+## Deployment
+
+Production deploys automatically on Vercel when `main` is pushed. To avoid a build for every file when pushing many files one by one, `vercel.json` defines an `ignoreCommand`: a commit message containing `[skip deploy]` skips the Vercel build. Put `[skip deploy]` on every intermediate commit and leave it off the final commit, so only the last push builds and deploys. (`[skip ci]` in a commit message also skips the Vercel deployment.) A single VS Code commit + push naturally produces one deploy.
+
 ## Scripts
 
 ```bash
@@ -70,6 +74,9 @@ npm run typecheck  # tsc --noEmit
 ```
 
 ## Changelog
+
+### v1.3 — 2026-12-09
+- Deployment: `vercel.json` ignoreCommand — commits with `[skip deploy]` skip the Vercel build, so per-file pushes only deploy on the final commit
 
 ### v1.2 — 2026-12-09
 - Renamed display brand to **Meetora** with new speech-bubble logo, teal/emerald/amber palette and Hind Siliguri Bangla font; repo/live URL keep the `callkori` slug
