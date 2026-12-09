@@ -195,7 +195,7 @@ function CtrlBtn({ onClick, active, danger, icon:Icon, offIcon:Off, label }) {
       : { background:"#FF5C5C15", border:"1px solid #FF5C5C44", color:"#FF5C5C" };
   return (
     <div className="flex flex-col items-center gap-1 group">
-      <button onClick={onClick} title={label}
+      <button onClick={onClick} title={label} aria-label={label}
         className="w-11 h-11 rounded-2xl flex items-center justify-center
           transition-all hover:scale-105 active:scale-95" style={s}>
         <D size={18} />
@@ -220,9 +220,9 @@ function InCallBanner({ call, onAccept, onDecline }) {
           <p className="text-[#E9EEF3] font-sora font-semibold text-sm truncate">{call.fromName}</p>
           <p className="text-[#6B7E93] text-xs font-manrope">ভিডিও কলে আমন্ত্রণ</p>
         </div>
-        <button onClick={onDecline} className="w-9 h-9 rounded-xl flex items-center justify-center"
+        <button aria-label="Decline call" onClick={onDecline} className="w-9 h-9 rounded-xl flex items-center justify-center"
           style={{ background:"#FF5C5C20", color:"#FF5C5C" }}><PhoneOff size={15}/></button>
-        <button onClick={onAccept} className="w-9 h-9 rounded-xl flex items-center justify-center"
+        <button aria-label="Accept call" onClick={onAccept} className="w-9 h-9 rounded-xl flex items-center justify-center"
           style={{ background:"#3DF29B20", color:"#3DF29B" }}><PhoneCall size={15}/></button>
       </div>
     </div>
@@ -249,6 +249,8 @@ export default function RoomPage() {
   const [pinnedUid,    setPinnedUid]    = useState(null); // uid string, or "local"
   const [screenSharing,setScreenSharing]= useState(false);
   const [chatOpen,     setChatOpen]     = useState(false);
+  const [chatMsgs,     setChatMsgs]     = useState([]);
+  const [chatText,     setChatText]     = useState("");
   const [panelOpen,    setPanelOpen]    = useState(false);
 
   const [localVideoTrack,  setLocalVideoTrack]  = useState(null);
@@ -346,6 +348,7 @@ export default function RoomPage() {
   useEffect(() => {
     if (isPending) return;
     if (!session) { router.push("/login"); return; }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- starting Agora session
     initAgora(session.user.id);
     return () => {
       if (!leavingRef.current) return;
@@ -368,6 +371,35 @@ export default function RoomPage() {
     const id = setInterval(poll, 5000);
     return () => clearInterval(id);
   }, [session]);
+
+  /* ─── in-call chat (polling) ─────────────────────── */
+  useEffect(() => {
+    if (!chatOpen || !session) return;
+    let alive = true;
+    const load = async () => {
+      try {
+        const d = await fetch(`/api/room-chat?roomId=${encodeURIComponent(String(roomId))}`).then(r=>r.json());
+        if (alive && Array.isArray(d.messages)) setChatMsgs(d.messages);
+      } catch(_) {}
+    };
+    load();
+    const id = setInterval(load, 3000);
+    return () => { alive = false; clearInterval(id); };
+  }, [chatOpen, session, roomId]);
+
+  const sendChat = async (e) => {
+    e.preventDefault();
+    const text = chatText.trim();
+    if (!text) return;
+    setChatText("");
+    try {
+      const r = await fetch("/api/room-chat", { method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ roomId: String(roomId), text }) });
+      const d = await r.json();
+      if (d.message) setChatMsgs(prev => [...prev, d.message]);
+    } catch(_) {}
+  };
 
   /* ─── controls ───────────────────────────────────── */
   const toggleMic = () => { localAudioRef.current?.setEnabled(!micOn); setMicOn(v=>!v); };
@@ -392,7 +424,7 @@ export default function RoomPage() {
       const sc = AgoraRTC.createClient({ mode:"rtc", codec:"vp8" });
       screenClientRef.current = sc;
       const { token } = await fetch(
-        `/api/agora-token?channel=${encodeURIComponent(String(roomId))}`
+        `/api/agora-token?channel=${encodeURIComponent(String(roomId))}&screen=1`
       ).then(r=>r.json());
       await sc.join(APP_ID, String(roomId), token??null, `${session?.user?.id}-screen`);
       const raw = await AgoraRTC.createScreenVideoTrack({
@@ -648,11 +680,28 @@ export default function RoomPage() {
             style={{ width:"200px", background:"#141B23", border:"1px solid #1F2D3D" }}>
             <div className="flex items-center justify-between p-3 border-b border-[#1F2D3D]">
               <p className="font-sora font-bold text-[#E9EEF3] text-sm">চ্যাট</p>
-              <button onClick={()=>setChatOpen(false)} className="text-[#6B7E93] hover:text-[#E9EEF3] text-sm">✕</button>
+              <button aria-label="Close chat" onClick={()=>setChatOpen(false)} className="text-[#6B7E93] hover:text-[#E9EEF3] text-sm">✕</button>
             </div>
-            <div className="flex-1 flex items-center justify-center p-4">
-              <p className="text-[#6B7E93] text-xs font-manrope text-center">শীঘ্রই আসছে</p>
+            <div className="flex-1 overflow-y-auto p-3 space-y-2">
+              {chatMsgs.length === 0 && (
+                <p className="text-[#6B7E93] text-xs font-manrope text-center">এখনো কোনো মেসেজ নেই</p>
+              )}
+              {chatMsgs.map(m => (
+                <div key={m.id} className={m.userId === session?.user?.id ? "text-right" : "text-left"}>
+                  <p className="text-[#6B7E93] text-[10px] font-manrope">{m.name}</p>
+                  <p className="inline-block text-[#E9EEF3] text-xs font-manrope rounded-xl px-2.5 py-1.5 break-words"
+                    style={{ background: m.userId === session?.user?.id ? "#1D4ED8" : "#1A2330" }}>{m.text}</p>
+                </div>
+              ))}
             </div>
+            <form onSubmit={sendChat} className="p-2 border-t border-[#1F2D3D] flex gap-1.5">
+              <input value={chatText} onChange={e=>setChatText(e.target.value)} maxLength={500}
+                placeholder="মেসেজ লিখুন…" aria-label="Chat message"
+                className="flex-1 min-w-0 rounded-lg px-2.5 py-2 text-xs text-[#E9EEF3] outline-none"
+                style={{ background:"#1A2330" }} />
+              <button type="submit" aria-label="Send message"
+                className="rounded-lg px-3 text-xs font-bold text-white" style={{ background:"#2563EB" }}>➤</button>
+            </form>
           </div>
         )}
       </div>
