@@ -6,12 +6,12 @@ import { Video, Users, Link2, Shield, Zap, Monitor } from "lucide-react";
 import Link from "next/link";
 
 const FEATS = [
-  { icon:Video,   tk:"feat_hd"      as const, dk:"feat_hd_d"      as const, color:"#6366F1" },
-  { icon:Users,   tk:"feat_friends" as const, dk:"feat_friends_d" as const, color:"#8B5CF6" },
-  { icon:Link2,   tk:"feat_link"    as const, dk:"feat_link_d"    as const, color:"#A855F7" },
-  { icon:Monitor, tk:"feat_screen"  as const, dk:"feat_screen_d"  as const, color:"#6366F1" },
-  { icon:Zap,     tk:"feat_nc"      as const, dk:"feat_nc_d"      as const, color:"#8B5CF6" },
-  { icon:Shield,  tk:"feat_secure"  as const, dk:"feat_secure_d"  as const, color:"#A855F7" },
+  { icon:Video,   tk:"feat_hd"      as const, dk:"feat_hd_d"      as const, color:"#0D9488" },
+  { icon:Users,   tk:"feat_friends" as const, dk:"feat_friends_d" as const, color:"#10B981" },
+  { icon:Link2,   tk:"feat_link"    as const, dk:"feat_link_d"    as const, color:"#F59E0B" },
+  { icon:Monitor, tk:"feat_screen"  as const, dk:"feat_screen_d"  as const, color:"#0D9488" },
+  { icon:Zap,     tk:"feat_nc"      as const, dk:"feat_nc_d"      as const, color:"#10B981" },
+  { icon:Shield,  tk:"feat_secure"  as const, dk:"feat_secure_d"  as const, color:"#F59E0B" },
 ];
 
 export default function FeaturesPage() {
