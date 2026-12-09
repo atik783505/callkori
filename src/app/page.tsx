@@ -81,7 +81,7 @@ function Testimonial({ name, role, text }: { name: string; role: string; text: s
           <Star key={i} size={13} fill="var(--accent2)" style={{ color: "var(--accent2)" }} />
         ))}
       </div>
-      <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--muted2)" }}>"{text}"</p>
+      <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--muted2)" }}>&quot;{text}&quot;</p>
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
           style={{ background: "var(--accent)" }}>
