@@ -4,9 +4,9 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# CallKori — project guide
+# Meetora — project guide
 
-HD video calling app: Next.js 16 + React 19 + TypeScript + Tailwind 4, Agora RTC, better-auth (email/password), MongoDB raw driver. Bangla/English i18n (`src/lib/i18n.tsx`), dark/light theme.
+HD video calling app (display name Meetora; repo/live URL keep the `callkori` slug): Next.js 16 + React 19 + TypeScript + Tailwind 4, Agora RTC, better-auth (email/password), MongoDB raw driver. Bangla/English i18n (`src/lib/i18n.tsx`), dark/light theme.
 
 ## Rules
 - Never commit `.env` or secrets; only `.env.example` with empty values. Env: `MONGODB_URI`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_AGORA_APP_ID`, `AGORA_APP_CERTIFICATE`.
