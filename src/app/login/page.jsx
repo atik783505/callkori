@@ -3,14 +3,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { useI18n } from "@/lib/i18n";
+import { Logo } from "@/lib/ui";
 import { Mail, Lock, User, Eye, EyeOff, ArrowRight, Video } from "lucide-react";
 
 function CallPreview() {
   const tiles = [
-    { initials:"AK", color:"#6366F1", active:true },
-    { initials:"SH", color:"#8B5CF6", active:false },
-    { initials:"TA", color:"#A855F7", active:true },
-    { initials:"RU", color:"#6366F1", active:false },
+    { initials:"AK", color:"#0D9488", active:true },
+    { initials:"SH", color:"#10B981", active:false },
+    { initials:"TA", color:"#F59E0B", active:true },
+    { initials:"RU", color:"#0D9488", active:false },
   ];
   return (
     <div className="hidden lg:flex flex-col justify-center items-center h-full p-12 relative overflow-hidden"
@@ -23,7 +24,7 @@ function CallPreview() {
             <span className="w-2 h-2 rounded-full" style={{background:"var(--green)",
               boxShadow:"0 0 6px var(--green)"}}/>
             <span className="text-xs font-semibold" style={{color:"var(--green)"}}>
-              LIVE · ck-a3f9b2
+              LIVE · Meetora room
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2 mb-4">
@@ -92,9 +93,7 @@ export default function LoginPage() {
       <div className="flex flex-col justify-center items-center p-6 lg:p-12">
         <div className="w-full max-w-sm">
           <div className="mb-8">
-            <Link href="/">
-              <span className="font-black text-xl tracking-tight" style={{color:"var(--text)"}}>callkori</span>
-            </Link>
+<Link href="/" aria-label="Meetora home"><Logo size="lg" /></Link>
           </div>
 
           <h1 className="font-black text-2xl mb-1" style={{color:"var(--text)"}}>
