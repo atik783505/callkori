@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
+import { Logo } from "@/lib/ui";
 
 export default function Footer() {
   const { t } = useI18n();
@@ -9,7 +10,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-5 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
           <div className="col-span-2 md:col-span-1">
-            <span className="font-black text-xl tracking-tight" style={{color:"var(--text)"}}>callkori</span>
+            <Logo size="lg" />
             <p className="text-sm mt-3 leading-relaxed max-w-[200px]"
               style={{color:"var(--muted)"}}>
               {t("footer_tagline")}
@@ -17,7 +18,7 @@ export default function Footer() {
           </div>
           {[
             { title: t("footer_product"), items: [["Features","/features"],["Pricing","/pricing"],["Dashboard","/dashboard"]] },
-            { title: t("footer_company"), items: [["About","/about"],["Contact","/contact"]] },
+            { title: t("footer_company"), items: [["About","/about"],["Contact","/contact"],["Terms","/terms"],["Privacy","/privacy"]] },
             { title: t("footer_account"), items: [["Log in","/login"],["Sign up","/login"]] },
           ].map(col => (
             <div key={col.title}>
