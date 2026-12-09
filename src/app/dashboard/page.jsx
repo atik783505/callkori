@@ -5,6 +5,7 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { Logo } from "@/lib/ui";
 import {
   Video, LogOut, Search, UserPlus, Check, X,
   Phone, Users, Bell, ChevronRight, UserCheck,
@@ -12,7 +13,7 @@ import {
   Sun, Moon,
 } from "lucide-react";
 
-const PAL = ["#6366F1","#8B5CF6","#A855F7","#F97316","#EC4899","#34D399"];
+const PAL = ["#0D9488","#10B981","#F59E0B","#F97316","#EC4899","#34D399"];
 const avatarBg = n => PAL[(n?.charCodeAt(0)??0) % PAL.length];
 const initials  = n => n ? n.split(" ").map(c=>c[0]).join("").slice(0,2).toUpperCase() : "?";
 
@@ -180,7 +181,7 @@ export default function Dashboard() {
       {/* ── Nav ── */}
       <nav className="ck-nav sticky top-0 z-40">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/"><span className="font-black text-lg tracking-tight" style={{ color: "var(--text)" }}>callkori</span></Link>
+          <Link href="/" aria-label="Meetora home"><Logo size="sm" /></Link>
 
           <div className="flex items-center gap-1 p-1 rounded-full ck-pill">
             {tabs.map(({ id, label, icon: Icon, badge }) => (
@@ -285,7 +286,7 @@ export default function Dashboard() {
                           <Av name={f.name} image={f.image} />
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{f.name}</p>
-                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>CallKori friend</p>
+                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>Meetora friend</p>
                           </div>
                           <button onClick={() => callFriend(f.id)} disabled={callLoading[f.id]}
                             className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold opacity-0 group-hover:opacity-100 transition-all disabled:opacity-50"
@@ -337,7 +338,7 @@ export default function Dashboard() {
                       <Av name={u.name} image={u.image} />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{u.name}</p>
-                        <p className="text-xs truncate" style={{ color: "var(--muted)" }}>CallKori user</p>
+                        <p className="text-xs truncate" style={{ color: "var(--muted)" }}>Meetora user</p>
                       </div>
                       {u.status === "accepted"
                         ? <span className="text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1" style={{ background: "var(--glow-a)", color: "var(--green)" }}><UserCheck size={11} />{t("dash_friend_badge")}</span>
@@ -374,7 +375,7 @@ export default function Dashboard() {
                           <Av name={f.name} image={f.image} />
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{f.name}</p>
-                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>CallKori friend</p>
+                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>Meetora friend</p>
                           </div>
                           <button onClick={() => callFriend(f.id)} disabled={callLoading[f.id]}
                             className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold opacity-0 group-hover:opacity-100 transition-all disabled:opacity-50"
