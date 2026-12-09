@@ -16,3 +16,11 @@ HD video calling app (display name Meetora; repo/live URL keep the `callkori` sl
 - Core pages dashboard/room/lobby/login are `.jsx` (large); convert to `.tsx` only with full testing. New code in TypeScript.
 - Update README Changelog with every user-facing change. Version in package.json.
 - Verify honestly: `npm run lint`, `npm run typecheck`, `npm run build` (needs env values; dummy values may fail DB connect at build).
+
+## Deployment — only the last push builds
+Vercel auto-deploys every push to `main`. When pushing many files one by one (per-file GitHub API pushes), avoid a build per file:
+- `vercel.json` has an `ignoreCommand`: if the commit message contains `[skip deploy]`, the Vercel build is skipped (exit 0); otherwise it proceeds (exit 1).
+- So: every intermediate file commit message MUST end with `[skip deploy]`; the FINAL file commit has no marker, so only that last push builds/deploys production.
+- Native alternative: `[skip ci]` in a commit message also skips the Vercel deployment.
+- A single VS Code commit + push naturally produces one deploy — no marker needed.
+- Note: this only skips the Vercel build. GitHub per-file pushes still need their own approvals.
