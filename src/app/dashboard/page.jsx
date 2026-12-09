@@ -41,9 +41,9 @@ function CallModal({ call, onAccept, onDecline }) {
         <p className="text-sm mb-1" style={{color:"var(--muted)"}}>Incoming video call</p>
         <p className="font-bold text-xl mb-8" style={{color:"var(--text)"}}>{call.fromName}</p>
         <div className="flex justify-center gap-5">
-          <button onClick={onDecline} className="w-16 h-16 rounded-full flex items-center justify-center text-white"
+          <button aria-label="Decline call" onClick={onDecline} className="w-16 h-16 rounded-full flex items-center justify-center text-white"
             style={{background:"var(--red)"}}><PhoneOff size={22}/></button>
-          <button onClick={onAccept} className="w-16 h-16 rounded-full flex items-center justify-center"
+          <button aria-label="Accept call" onClick={onAccept} className="w-16 h-16 rounded-full flex items-center justify-center"
             style={{background:"var(--green)",color:"var(--bg)"}}><PhoneCall size={22}/></button>
         </div>
       </div>
@@ -84,6 +84,7 @@ export default function Dashboard() {
     } finally { setLoadingFriends(false); }
   }, []);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from external system (session/storage/polling)
   useEffect(() => { if (session) loadFriends(); }, [session, loadFriends]);
 
   useEffect(() => {
@@ -97,6 +98,7 @@ export default function Dashboard() {
   }, [session]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clearing stale search results
     if (!searchQuery.trim()) { setSearchResults([]); return; }
     const timer = setTimeout(async () => {
       setSearching(true);
@@ -192,13 +194,13 @@ export default function Dashboard() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button onClick={toggle} className="w-8 h-8 rounded-lg flex items-center justify-center"
+            <button aria-label="Toggle theme" onClick={toggle} className="w-8 h-8 rounded-lg flex items-center justify-center"
               style={{ background: "var(--pill-bg)", border: "1px solid var(--border)", color: "var(--muted)" }}>
               {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
             </button>
             <Av name={session.user.name} image={session.user.image} size="sm" />
             <span className="hidden sm:block text-sm" style={{ color: "var(--muted)" }}>{session.user.name}</span>
-            <button onClick={handleLogout} className="p-2 rounded-lg" style={{ color: "var(--muted)" }} title="Log out">
+            <button aria-label="Log out" onClick={handleLogout} className="p-2 rounded-lg" style={{ color: "var(--muted)" }} title="Log out">
               <LogOut size={15} />
             </button>
           </div>
@@ -283,7 +285,7 @@ export default function Dashboard() {
                           <Av name={f.name} image={f.image} />
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{f.name}</p>
-                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>{f.email}</p>
+                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>CallKori friend</p>
                           </div>
                           <button onClick={() => callFriend(f.id)} disabled={callLoading[f.id]}
                             className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold opacity-0 group-hover:opacity-100 transition-all disabled:opacity-50"
@@ -335,7 +337,7 @@ export default function Dashboard() {
                       <Av name={u.name} image={u.image} />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{u.name}</p>
-                        <p className="text-xs truncate" style={{ color: "var(--muted)" }}>{u.email}</p>
+                        <p className="text-xs truncate" style={{ color: "var(--muted)" }}>CallKori user</p>
                       </div>
                       {u.status === "accepted"
                         ? <span className="text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1" style={{ background: "var(--glow-a)", color: "var(--green)" }}><UserCheck size={11} />{t("dash_friend_badge")}</span>
@@ -372,7 +374,7 @@ export default function Dashboard() {
                           <Av name={f.name} image={f.image} />
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>{f.name}</p>
-                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>{f.email}</p>
+                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>CallKori friend</p>
                           </div>
                           <button onClick={() => callFriend(f.id)} disabled={callLoading[f.id]}
                             className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold opacity-0 group-hover:opacity-100 transition-all disabled:opacity-50"
@@ -411,7 +413,7 @@ export default function Dashboard() {
                           <Av name={r.name} image={r.image} size="lg" />
                           <div className="flex-1 min-w-0">
                             <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>{r.name}</p>
-                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>{r.email}</p>
+                            <p className="text-xs truncate" style={{ color: "var(--muted)" }}>Friend request</p>
                           </div>
                           <div className="flex flex-col gap-2 shrink-0">
                             <button onClick={() => handleRequest(r.requestId, "accept")} disabled={actionLoading[r.requestId]}
