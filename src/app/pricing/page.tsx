@@ -7,19 +7,19 @@ import { useI18n } from "@/lib/i18n";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 
 const PLANS = [
-  { nameKey:"price_free" as const, descKey:"price_free_desc" as const, ctaKey:"price_cta_free" as const, price:{m:0,y:0}, color:"var(--muted)", href:"/login", popular:false,
-    features:["HD video calls","Up to 4 people","Friend system","Invite links","45 min/call"] },
-  { nameKey:"price_pro" as const, descKey:"price_pro_desc" as const, ctaKey:"price_cta_pro" as const, price:{m:299,y:249}, color:"var(--accent)", href:"/login", popular:true,
-    features:["All Free features","Up to 16 people","Unlimited calls","Screen share","Call recording","Priority support"] },
-  { nameKey:"price_biz" as const, descKey:"price_biz_desc" as const, ctaKey:"price_cta_biz" as const, price:{m:799,y:649}, color:"var(--accent2)", href:"/contact", popular:false,
-    features:["All Pro features","100+ people","Custom branding","Analytics","SSO/SAML","Dedicated support"] },
+  { nameKey:"price_free" as const, descKey:"price_free_desc" as const, ctaKey:"price_cta_free" as const, price:{m:0,y:0}, color:"var(--muted)", href:"/login", popular:true, comingSoon:false,
+    features:["HD video calls","Friend system + call invites","Invite links (24h)","Screen share","In-call chat","Bangla / English interface"] },
+  { nameKey:"price_pro" as const, descKey:"price_pro_desc" as const, ctaKey:"price_cta_pro" as const, price:{m:0,y:0}, color:"var(--accent)", href:"/contact", popular:false, comingSoon:true,
+    features:["Roadmap: larger rooms","Roadmap: call recording","Roadmap: priority support","Not available yet — join the waitlist via contact"] },
+  { nameKey:"price_biz" as const, descKey:"price_biz_desc" as const, ctaKey:"price_cta_biz" as const, price:{m:0,y:0}, color:"var(--accent2)", href:"/contact", popular:false, comingSoon:true,
+    features:["Roadmap: team workspaces","Roadmap: custom branding","Roadmap: admin analytics","Not available yet — talk to us via contact"] },
 ];
 
 const FAQS = [
-  { q:"Do I need a credit card for the free plan?", a:"No. The free plan is completely free — no card required." },
-  { q:"How much do I save with yearly billing?", a:"About 17% per month. For Pro, that's ৳600 saved per year." },
-  { q:"Can I upgrade or downgrade my plan?", a:"Yes, anytime. Upgrades are pro-rated for the remaining days." },
-  { q:"Where are call recordings saved?", a:"On Pro and Business plans, recordings save to your cloud storage automatically." },
+  { q:"Is CallKori really free?", a:"Yes. Everything available today — HD calls, friends, invite links, screen share and in-call chat — is free, with no card required." },
+  { q:"When are Pro and Business coming?", a:"They are on the roadmap and not available yet. No payment is collected on this site today; use the contact page to join the waitlist." },
+  { q:"Are calls recorded?", a:"No. CallKori does not record calls. Recording is a future Pro roadmap item, not a current feature." },
+  { q:"How long do invite links last?", a:"Invite links expire after 24 hours. Create a new link from your dashboard any time." },
 ];
 
 export default function PricingPage() {
@@ -73,7 +73,7 @@ export default function PricingPage() {
                   </div>
                   <div className="mb-6">
                     <span className="font-black text-4xl" style={{color:"var(--text)"}}>
-                      {price===0?"Free":`৳${price}`}
+                      {p.comingSoon?"Coming soon":price===0?"Free":`৳${price}`}
                     </span>
                     {price>0&&<span className="text-sm ml-1" style={{color:"var(--muted)"}}>{t("price_mo")}</span>}
                   </div>
