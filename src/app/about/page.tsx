@@ -7,11 +7,6 @@ import { Heart, Target, Zap } from "lucide-react";
 
 export default function AboutPage() {
   const { t } = useI18n();
-  const team = [
-    { name:"Atik", role:"Founder & Developer", color:"#6366F1" },
-    { name:"Rahela", role:"UI/UX Designer", color:"#8B5CF6" },
-    { name:"Karim", role:"Backend Engineer", color:"#A855F7" },
-  ];
   const values = [
     { icon:Heart, color:"#EC4899", title:"Honesty", desc:"Transparent pricing. No hidden fees or misleading claims." },
     { icon:Target, color:"var(--green)", title:"Simplicity", desc:"Complex technology made simple. That's our goal." },
@@ -70,26 +65,6 @@ export default function AboutPage() {
                 </div>
               );
             })}
-          </div>
-
-          <div className="mb-20">
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4"
-                style={{background:"var(--glow-a)",border:"1px solid var(--accent)",color:"var(--accent)"}}>
-                {t("about_team_label")}
-              </div>
-              <h2 className="font-black text-4xl" style={{color:"var(--text)"}}>{t("about_team_h")}</h2>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {team.map(m=>(
-                <div key={m.name} className="ck-card p-6 text-center" style={{background:"var(--card)"}}>
-                  <div className="w-16 h-16 rounded-full flex items-center justify-center text-white font-black text-2xl mx-auto mb-4"
-                    style={{background:m.color}}>{m.name[0]}</div>
-                  <h3 className="font-bold mb-1" style={{color:"var(--text)"}}>{m.name}</h3>
-                  <p className="text-xs font-semibold" style={{color:"var(--accent)"}}>{m.role}</p>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="ck-card p-12 text-center" style={{background:"var(--card)"}}>
