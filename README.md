@@ -1,12 +1,12 @@
-# CallKori — HD Video Calls for Everyone
+# Meetora — HD Video Calls for Everyone
 
-CallKori is a free HD video calling web app built for Bangladesh: sign up, add friends, ring them directly, or share an invite link and start talking. The interface works in Bangla and English, with dark/light themes.
+Meetora (Meet + Aura) is a free HD video calling web app built for Bangladesh: sign up, add friends, ring them directly, or share an invite link and start talking. The interface works in Bangla and English, with dark/light themes.
 
 > Screenshots: add real screenshots of the dashboard and call room here before sharing publicly. (No placeholder images are used.)
 
 ## Live demo
 
-Not deployed publicly yet. To deploy your own instance, follow the setup below, then deploy to Vercel (or any Node host) and set the same environment variables there. Add the live URL here once deployed.
+Live at **https://callkori.vercel.app** (the repo and live URL keep the original `callkori` slug; the app display name is Meetora). Repository: https://github.com/atik783505/callkori
 
 ## Features (available today)
 
@@ -70,6 +70,12 @@ npm run typecheck  # tsc --noEmit
 ```
 
 ## Changelog
+
+### v1.2 — 2026-12-09
+- Renamed display brand to **Meetora** with new speech-bubble logo, teal/emerald/amber palette and Hind Siliguri Bangla font; repo/live URL keep the `callkori` slug
+- Landing redesign: live-call mock hero, trust & safety section (fake testimonials removed), polished cards/buttons, consistent header/footer
+- Honest About stats (real limits, no invented users/uptime), fake team removed, contact email claim removed
+- Metadata/OpenGraph and SVG favicon updated to Meetora
 
 ### v1.1 — 2026-12-09
 - Security: participant-checked, account-bound Agora tokens; recipient-only call accept/decline; friend-only calling; escaped friend search without emails; rate limits; DB indexes/TTL; registered expiring rooms
