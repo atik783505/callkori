@@ -16,9 +16,9 @@ const PLANS = [
 ];
 
 const FAQS = [
-  { q:"Is CallKori really free?", a:"Yes. Everything available today — HD calls, friends, invite links, screen share and in-call chat — is free, with no card required." },
+  { q:"Is Meetora really free?", a:"Yes. Everything available today — HD calls, friends, invite links, screen share and in-call chat — is free, with no card required." },
   { q:"When are Pro and Business coming?", a:"They are on the roadmap and not available yet. No payment is collected on this site today; use the contact page to join the waitlist." },
-  { q:"Are calls recorded?", a:"No. CallKori does not record calls. Recording is a future Pro roadmap item, not a current feature." },
+  { q:"Are calls recorded?", a:"No. Meetora does not record calls. Recording is a future Pro roadmap item, not a current feature." },
   { q:"How long do invite links last?", a:"Invite links expire after 24 hours. Create a new link from your dashboard any time." },
 ];
 
