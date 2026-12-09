@@ -1,17 +1,18 @@
 /* Shared UI primitives — used across all pages */
-import { Video } from "lucide-react";
+
 
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const s = size === "sm" ? 14 : size === "lg" ? 22 : 17;
-  const pad = size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
   const text = size === "sm" ? "text-base" : size === "lg" ? "text-2xl" : "text-lg";
   return (
     <div className="flex items-center gap-2.5">
-      <div className={`${pad} rounded-xl flex items-center justify-center`}
-        style={{ background: "linear-gradient(135deg,#3DF29B,#22c97e)" }}>
-        <Video size={s} className="text-[#0B0F14]" />
-      </div>
-      <span className={`font-sora font-bold ${text} text-[#E9EEF3]`}>CallKori</span>
+      <svg width={s+16} height={s+16} viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+        <defs><linearGradient id="meetora-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7C3AED"/><stop offset=".55" stopColor="#6366F1"/><stop offset="1" stopColor="#2563EB"/></linearGradient></defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#meetora-g)"/>
+        <path d="M13 35V15l11 12 11-12v20h-6V24l-5 5.5L19 24v11z" fill="#fff"/>
+        <path d="M31 19l7 4-7 4z" fill="#fff" opacity=".92"/><circle cx="37" cy="13" r="3.2" fill="#fff"/>
+      </svg>
+      <span className={`font-black tracking-tight ${text}`} style={{color:"var(--text)"}}>Meetora</span>
     </div>
   );
 }
@@ -48,7 +49,7 @@ export function Avatar({
     sm: "w-8 h-8 text-xs", md: "w-10 h-10 text-sm",
     lg: "w-12 h-12 text-base", xl: "w-16 h-16 text-xl",
   };
-  const palettes = ["#4F8EF7","#A855F7","#F97316","#EC4899","#3DF29B","#06B6D4"];
+  const palettes = ["#4F8EF7","#F59E0B","#F97316","#EC4899","#3DF29B","#06B6D4"];
   const bg = palettes[(name?.charCodeAt(0) ?? 0) % palettes.length];
   const initials = name ? name.split(" ").map(n => n[0]).join("").slice(0,2).toUpperCase() : "?";
 
