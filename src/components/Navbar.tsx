@@ -6,6 +6,7 @@ import { Menu, X, Sun, Moon, LayoutDashboard, LogOut } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 import { useI18n } from "@/lib/i18n";
 import { authClient } from "@/lib/auth-client";
+import { Logo } from "@/lib/ui";
 
 const NAV_LINKS = [
   { key: "nav_home" as const, href: "/" },
@@ -22,9 +23,9 @@ export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
 
-  const pal = ["#4F8EF7","#A855F7","#F97316","#EC4899","#34D399"];
+  const pal = ["#4F8EF7","#F59E0B","#F97316","#EC4899","#34D399"];
   const avatarBg = session?.user?.name
-    ? pal[session.user.name.charCodeAt(0) % pal.length] : "#6366F1";
+    ? pal[session.user.name.charCodeAt(0) % pal.length] : "#0D9488";
   const initials = session?.user?.name
     ? session.user.name.split(" ").map((n: string) => n[0]).join("").slice(0,2).toUpperCase()
     : "?";
@@ -40,11 +41,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
 
         {/* Logo */}
-        <Link href="/" className="shrink-0">
-          <span className="font-black text-lg tracking-tight" style={{ color: "var(--text)" }}>
-            callkori
-          </span>
-        </Link>
+<Link href="/" className="shrink-0" aria-label="Meetora home"><Logo /></Link>
 
         {/* Floating center nav — desktop */}
         <div className="hidden md:flex items-center gap-1 px-2 py-1 rounded-full ck-pill">
@@ -109,7 +106,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu button */}
-        <button className="md:hidden" onClick={() => setOpen(v=>!v)}
+        <button aria-label="Toggle menu" className="md:hidden" onClick={() => setOpen(v=>!v)}
           style={{color:"var(--muted)"}}>
           {open ? <X size={22}/> : <Menu size={22}/>}
         </button>
