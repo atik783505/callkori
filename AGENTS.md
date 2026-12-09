@@ -3,3 +3,16 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+# CallKori — project guide
+
+HD video calling app: Next.js 16 + React 19 + TypeScript + Tailwind 4, Agora RTC, better-auth (email/password), MongoDB raw driver. Bangla/English i18n (`src/lib/i18n.tsx`), dark/light theme.
+
+## Rules
+- Never commit `.env` or secrets; only `.env.example` with empty values. Env: `MONGODB_URI`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_AGORA_APP_ID`, `AGORA_APP_CERTIFICATE`.
+- Rooms must be registered in `rooms` collection (invite = 24h link, call = two parties only). Agora tokens only via `/api/agora-token` participant check, bound to account id. Do not reintroduce uid-0 tokens.
+- Only accepted friends can be called; only the recipient can accept/decline. Search input must be regex-escaped; never return other users' emails.
+- Keep pricing/marketing honest: recording, analytics, SSO, paid plans are roadmap, not current features.
+- Core pages dashboard/room/lobby/login are `.jsx` (large); convert to `.tsx` only with full testing. New code in TypeScript.
+- Update README Changelog with every user-facing change. Version in package.json.
+- Verify honestly: `npm run lint`, `npm run typecheck`, `npm run build` (needs env values; dummy values may fail DB connect at build).
