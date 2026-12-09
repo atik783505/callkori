@@ -197,7 +197,7 @@ export default function LobbyPage() {
                       <div className="text-center">
                         <div className="w-16 h-16 rounded-full flex items-center justify-center
                           text-2xl font-bold text-white font-sora mx-auto mb-2"
-                          style={{ background: "linear-gradient(135deg,#4F8EF7,#A855F7)" }}>
+                          style={{ background: "linear-gradient(135deg,#4F8EF7,#F59E0B)" }}>
                           {name?.[0]?.toUpperCase() ?? "?"}
                         </div>
                         <p className="text-[#6B7E93] text-sm font-manrope">
