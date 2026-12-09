@@ -34,7 +34,7 @@ export default function ContactPage() {
     setForm(p=>({...p,[k]:e.target.value}));
 
   const info = [
-    { icon:Mail,    label:t("contact_email_label"),  val:"support@callkori.com" },
+    { icon:Mail,    label:t("contact_email_label"),  val:"Use the form — messages are stored and answered" },
     { icon:Clock,   label:t("contact_hours_label"),  val:t("contact_hours_val") },
     { icon:MapPin,  label:t("contact_office_label"), val:t("contact_office_val") },
   ];
