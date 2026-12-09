@@ -1,11 +1,17 @@
 import { MongoClient } from "mongodb";
 
-if (!process.env.MONGODB_URI) {
-  throw new Error('Missing "MONGODB_URI"');
+// Lazy connection: importing this module must not connect (or throw), so
+// `next build` and CI work without a reachable database. The connection is
+// created on first use and cached for the life of the instance.
+let clientPromise: Promise<MongoClient> | null = null;
+
+export function getClientPromise(): Promise<MongoClient> {
+  if (!clientPromise) {
+    const uri = process.env.MONGODB_URI;
+    if (!uri) throw new Error('Missing "MONGODB_URI"');
+    clientPromise = new MongoClient(uri).connect();
+  }
+  return clientPromise;
 }
 
-const uri = process.env.MONGODB_URI;
-let client = new MongoClient(uri);
-let clientPromise = client.connect();
-
-export default clientPromise;
+export default getClientPromise;
