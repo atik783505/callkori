@@ -8,9 +8,28 @@ import { Mail, Clock, MapPin, CheckCircle, Send } from "lucide-react";
 export default function ContactPage() {
   const { t } = useI18n();
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [form, setForm] = useState({ name:"", email:"", subject:"", message:"" });
 
-  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); setSent(true); };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true); setError("");
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error ?? "Message could not be sent.");
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Message could not be sent.");
+    } finally {
+      setSending(false);
+    }
+  };
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>) =>
     setForm(p=>({...p,[k]:e.target.value}));
 
@@ -66,8 +85,9 @@ export default function ContactPage() {
                     </div>
                     <input placeholder={t("contact_subject_ph")} value={form.subject} onChange={set("subject")} className="ck-input px-4 py-3 text-sm"/>
                     <textarea placeholder={t("contact_msg_ph")} required rows={5} value={form.message} onChange={set("message")} className="ck-input px-4 py-3 text-sm resize-none"/>
-                    <button type="submit" className="btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
-                      <Send size={15}/>{t("contact_send")}
+                    {error && <p className="text-sm" style={{color:"#FF5C5C"}}>{error}</p>}
+                    <button type="submit" disabled={sending} className="btn-primary w-full py-3 text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+                      <Send size={15}/>{sending ? "Sending…" : t("contact_send")}
                     </button>
                   </form>
                 </div>
