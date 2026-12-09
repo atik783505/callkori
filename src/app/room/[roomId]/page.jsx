@@ -14,7 +14,7 @@ const APP_ID = process.env.NEXT_PUBLIC_AGORA_APP_ID;
 AgoraRTC.setLogLevel(3);
 
 /* ─── palette helper ─────────────────────────────────── */
-const COLORS = ["#4F8EF7","#A855F7","#F97316","#EC4899","#3DF29B","#06B6D4"];
+const COLORS = ["#4F8EF7","#F59E0B","#F97316","#EC4899","#3DF29B","#06B6D4"];
 const avatarBg = (name) => COLORS[(name?.charCodeAt(0)??0) % COLORS.length];
 const initials  = (name) =>
   name ? name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase() : "?";
@@ -138,7 +138,7 @@ function RemoteTile({ user, pinned, onPin }) {
       className={`relative rounded-2xl overflow-hidden cursor-pointer group
         transition-all w-full h-full min-h-[110px]
         ${user.speaking ? "ring-2 ring-[#3DF29B]" : ""}
-        ${user.isScreen  ? "ring-2 ring-[#A855F7]"  : ""}
+        ${user.isScreen  ? "ring-2 ring-[#F59E0B]"  : ""}
         ${pinned && !user.isScreen ? "ring-2 ring-[#4F8EF7]" : ""}`}
       style={{ background:"#0D1117", border:"1px solid #1F2D3D" }}>
 
@@ -149,7 +149,7 @@ function RemoteTile({ user, pinned, onPin }) {
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2"
           style={{ background:"#0D1117", zIndex:1 }}>
           {user.isScreen
-            ? <Monitor size={28} className="text-[#A855F7]" />
+            ? <Monitor size={28} className="text-[#F59E0B]" />
             : <>
                 <div className="w-14 h-14 rounded-full flex items-center justify-center
                   text-xl font-bold text-white font-sora"
@@ -167,8 +167,8 @@ function RemoteTile({ user, pinned, onPin }) {
         style={{ background:"linear-gradient(to top,rgba(11,15,20,.9),transparent)" }}>
         {user.speaking && <Waveform bars={3} active />}
         {user.isScreen && (
-          <span className="text-[#A855F7] text-[10px] font-sora font-bold
-            bg-[#A855F720] px-1.5 rounded">SCREEN</span>
+          <span className="text-[#F59E0B] text-[10px] font-sora font-bold
+            bg-[#F59E0B20] px-1.5 rounded">SCREEN</span>
         )}
         <span className="text-[#E9EEF3] text-xs font-manrope truncate">{name}</span>
       </div>
@@ -662,7 +662,7 @@ export default function RoomPage() {
                   style={{ background:"#1A2330" }}>
                   <div className="w-7 h-7 rounded-full flex items-center justify-center
                     text-white font-bold text-xs font-sora"
-                    style={{ background: u.isScreen?"#A855F7":avatarBg(u.name??u.uid) }}>
+                    style={{ background: u.isScreen?"#F59E0B":avatarBg(u.name??u.uid) }}>
                     {u.isScreen ? "📺" : initials(u.name??u.uid)}
                   </div>
                   <p className="text-[#E9EEF3] text-xs font-semibold font-manrope truncate">
