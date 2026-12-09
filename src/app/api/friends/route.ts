@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
-import clientPromise from "@/lib/db";
+import { getAuth } from "@/lib/auth";
+import getClientPromise from "@/lib/db";
 import { headers } from "next/headers";
-import { ObjectId } from "mongodb";
+import { ObjectId, type Db } from "mongodb";
+import { rateLimit, escapeRegex, ensureIndexes } from "@/lib/security";
 
 // better-auth stores users with _id as ObjectId.
 // session.user.id = String(_id).
@@ -13,7 +14,7 @@ function toObjectId(v: string): ObjectId | null {
 }
 
 // Lookup users by their string id (= String(_id))
-async function getUsersByStringIds(db: any, ids: string[]) {
+async function getUsersByStringIds(db: Db, ids: string[]) {
   if (!ids.length) return [];
   const oids = ids.map(toObjectId).filter(Boolean) as ObjectId[];
   if (!oids.length) return [];
@@ -21,18 +22,20 @@ async function getUsersByStringIds(db: any, ids: string[]) {
     .collection("user")
     .find(
       { _id: { $in: oids } },
-      { projection: { _id: 1, name: 1, email: 1, image: 1 } }
+      { projection: { _id: 1, name: 1, image: 1 } }
     )
     .toArray();
 }
 
 // GET /api/friends
 export async function GET(req: NextRequest) {
+  const auth = await getAuth();
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const client = await clientPromise;
+  const client = await getClientPromise();
   const db = client.db();
+  await ensureIndexes(db);
   const userId = session.user.id; // String(_id)
 
   const { searchParams } = new URL(req.url);
@@ -40,16 +43,16 @@ export async function GET(req: NextRequest) {
 
   // ── SEARCH ──────────────────────────────────────────────
   if (query) {
+    if (query.trim().length < 2)
+      return NextResponse.json({ users: [] });
+    if (!rateLimit(`search:${userId}`, 30, 60_000))
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    const safe = escapeRegex(query.trim().slice(0, 50));
     const users = await db
       .collection("user")
       .find(
-        {
-          $or: [
-            { name:  { $regex: query, $options: "i" } },
-            { email: { $regex: query, $options: "i" } },
-          ],
-        },
-        { projection: { _id: 1, name: 1, email: 1, image: 1 } }
+        { name: { $regex: safe, $options: "i" } },
+        { projection: { _id: 1, name: 1, image: 1 } }
       )
       .limit(20)
       .toArray();
@@ -59,7 +62,6 @@ export async function GET(req: NextRequest) {
       .map(u => ({
         id:    String(u._id),
         name:  u.name  ?? null,
-        email: u.email ?? null,
         image: u.image ?? null,
       }))
       .filter(u => u.id !== userId)
@@ -117,21 +119,19 @@ export async function GET(req: NextRequest) {
   const incomingUsers   = await getUsersByStringIds(db, incomingFromIds);
 
   const incomingWithMeta = incoming.map(r => {
-    const u = incomingUsers.find((u: any) => String(u._id) === r.from);
+    const u = incomingUsers.find((u) => String(u._id) === r.from);
     return {
       requestId: String(r._id),
       from:      r.from,
       name:      u?.name  ?? r.from,
-      email:     u?.email ?? null,
       image:     u?.image ?? null,
     };
   });
 
   return NextResponse.json({
-    friends: friendUsers.map((f: any) => ({
+    friends: friendUsers.map((f) => ({
       id:    String(f._id),
       name:  f.name  ?? null,
-      email: f.email ?? null,
       image: f.image ?? null,
     })),
     incoming: incomingWithMeta,
@@ -140,6 +140,7 @@ export async function GET(req: NextRequest) {
 
 // POST /api/friends — send friend request
 export async function POST(req: NextRequest) {
+  const auth = await getAuth();
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -147,7 +148,7 @@ export async function POST(req: NextRequest) {
   const toUserId = String(body.toUserId ?? "");
   if (!toUserId) return NextResponse.json({ error: "toUserId required" }, { status: 400 });
 
-  const client  = await clientPromise;
+  const client  = await getClientPromise();
   const db      = client.db();
   const userId  = session.user.id;
 
@@ -186,6 +187,7 @@ export async function POST(req: NextRequest) {
 
 // PATCH /api/friends — accept or decline
 export async function PATCH(req: NextRequest) {
+  const auth = await getAuth();
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -194,7 +196,7 @@ export async function PATCH(req: NextRequest) {
   if (!requestId || !["accept","decline"].includes(action))
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
 
-  const client = await clientPromise;
+  const client = await getClientPromise();
   const db     = client.db();
   const userId = session.user.id;
 
