@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { Home, LayoutDashboard } from "lucide-react";
+import { Logo } from "@/lib/ui";
 
 export default function NotFound() {
   const { t } = useI18n();
@@ -9,7 +10,7 @@ export default function NotFound() {
     <div style={{background:"var(--bg)"}} className="min-h-screen flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
       <div className="ck-glow-br" style={{opacity:.5}}/>
       <div className="relative z-10 max-w-md">
-        <div className="mb-8"><span className="font-black text-2xl" style={{color:"var(--text)"}}>callkori</span></div>
+        <div className="mb-8 flex justify-center"><Logo size="lg" /></div>
         <div className="ck-card p-6 mb-8 mx-auto max-w-xs" style={{background:"var(--card)"}}>
           <div className="aspect-video rounded-xl flex flex-col items-center justify-center gap-3 mb-4"
             style={{background:"var(--bg3)",border:"1px solid var(--border)"}}>
