@@ -169,9 +169,9 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-xs" style={{color:"var(--muted)"}}>
             {t("login_terms")}{" "}
-            <a href="#" style={{color:"var(--accent)"}} className="hover:underline">{t("login_terms2")}</a>
+            <a href="/terms" style={{color:"var(--accent)"}} className="hover:underline">{t("login_terms2")}</a>
             {" "}{t("login_terms3")}{" "}
-            <a href="#" style={{color:"var(--accent)"}} className="hover:underline">{t("login_terms4")}</a>.
+            <a href="/privacy" style={{color:"var(--accent)"}} className="hover:underline">{t("login_terms4")}</a>.
           </p>
         </div>
       </div>
